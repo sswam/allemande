@@ -970,3 +970,23 @@ dialog[role="dialog"] input {
   color: var(--text) !important;
   border: 0.0625rem solid var(--border) !important;
 }
+
+/* tooltips */
+
+.tooltip-balloon {
+    position: absolute;
+    z-index: 2000;
+    padding: var(--pad);
+    color: var(--text);
+    background: var(--focus);
+    border: 0.0625rem solid var(--border);
+    border-radius: var(--radius);
+    font-size: 1.5rem;
+    max-width: 80%;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.tooltip-element {
+    outline: 2px solid highlight;
+}

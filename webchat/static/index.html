@@ -143,6 +143,8 @@
 				<option value="Gemx" label="$ - Gemma 4 31B Uncensored">
 				<option value="Gemy" label="$ - Gemma 4 31B Uncensored (stronger)">
 				<option value="Desee" label="$ - DeepSeek 4 Flash">
+				<option value="Deseex" label="$ - DeepSeek 4.1 Flash Uncensored">
+				<option value="Deseey" label="$ - DeepSeek 4.1 Flash 1017 Uncensored">
 				<option value="Veni" label="$ - Venice Uncensored">
 				<option value="Venni" label="$ - Venice Uncensored Roleplay">
 				<option value="Lite" label="$ - Gemini 2.5 Flash Lite">
@@ -162,7 +164,8 @@
 				<option value="Fermi" label="o4-mini">
 				<option value="Gemi" label="$$$ - Gemini 3 Pro">
 				<option value="Gemma" label="Gemma 3 27B">
-				<option value="Glimi" label="GLM 4.6">
+				<option value="Glimi" label="GLM 5.3 Flash">
+				<option value="Glimix" label="GLM 5.3 Flash Uncensored">
 				<option value="Gok" label="Grok 4 Fast">
 				<option value="Gokk" label="Grok 3 Mini">
 				<option value="Gos" label="gpt-oss-20b">
@@ -376,6 +379,7 @@
 				<input id="opt_name" placeholder="name" title="change your name in the chat">
 				<input id="opt_lines" placeholder="lines" title="limit number of lines of AI output">
 				<input id="opt_context" placeholder="context" title="number of recent messages AI can see">
+				<input id="opt_code" placeholder="code" title="number of recent messages where AI can see code blocks">
 				<input id="opt_images" placeholder="vision" title="number of recent images AI can see">
 				<input id="opt_temp" placeholder="temp" title="temperature: like creativity or inebriation; 1 is normal, 0 is deterministic, 1.5 is high">
 				<input id="opt_mission" placeholder="mission" title="mission files to use, - for none" class="hidden">
@@ -425,7 +429,7 @@
 <div id="nsfw-warning" class="hidden">
 	<div>
 		<h2>⚠️ Adult Content Warning</h2>
-		<p>You are about to enter the NSFW zone, with adult content including:</p>
+		<p>You are about to enter the NSFW GROUP CHAT zone, with adult content including:</p>
 		<ul style="text-align: left;">
 			<li id="con0">Explicit sexual imagery, including LGBTQIA+</li>
 			<li id="con1">Sexual role-play, with AI and other users</li>

@@ -1578,7 +1578,8 @@ body:not(.simple) .message.last {
 /* favourite colours for annoying users! ---------------------------------- */
 
 .message[user="Ganja"] .label { color: hsl(120, 100%, 30%) !important; }; body.dark .message[user="Ganja"] .label { color: hsl(120, 100%, 70%) !important; }
-.message[user="Tasha"] .label { color: hsl(270, 60%, 40%) !important; }; body.dark .message[user="Tasha"] .label { color: hsl(270, 60%, 100%) !important; }
+.message[user="Tasha"] .label { color: hsl(0, 60%, 40%) !important; }; body.dark .message[user="Tasha"] .label { color: hsl(0, 60%, 100%) !important; }
+.message[user^="Tasha=" i] .label { color: hsl(0, 60%, 40%) !important; }; body.dark .message[user^="Tasha=" i] .label { color: hsl(0, 60%, 100%) !important; }
 
 /* hack to fix heading layout, IDK ---------------------------------------- */
 

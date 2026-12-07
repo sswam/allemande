@@ -3493,7 +3493,7 @@ async function view_options_apply() {
     view_options.canvas = 0;
 
   // set voice_all if all component options are set
-  if (view_options.voice_tts && view_options.voice_stt && view_options.voice_vad && view_options.voice_auto && view_options.voice_pass_through && view_options.voice_send) {
+  if (view_options.voice_tts && view_options.voice_stt && view_options.voice_vad && view_options.voice_auto && view_options.voice_send) {
     view_options.voice_all = 1;
   } else {
     view_options.voice_all = 0;
@@ -4001,6 +4001,7 @@ async function get_options(notify_only) {
   }
 
   const context = data?.agents?.all?.context ?? "";
+  const code = data?.agents?.all?.code_limit ?? "";
   const lines = data?.agents?.all?.lines ?? "";
   const images = data?.agents?.all?.images ?? "";
   const temp = data?.agents?.all?.temp ?? "";
@@ -4027,6 +4028,7 @@ async function get_options(notify_only) {
   const memorize = (data?.agents?.all?.memorize ?? false) ? 1 : 0;
 
   $id("opt_context").value = context;
+  $id("opt_code").value = code;
   $id("opt_lines").value = lines;
   $id("opt_images").value = images;
   $id("opt_temp").value = temp;
@@ -4076,6 +4078,21 @@ async function opt_context(ev) {
       agents: {
         all: {
           context
+        }
+      }
+    }
+  });
+}
+
+async function opt_code(ev) {
+  let code = ev.target.value.trim();
+  code = code === "" ? null : +code;
+  await set_options({
+    room: room,
+    options: {
+      agents: {
+        all: {
+          code_limit: code
         }
       }
     }
@@ -4332,7 +4349,7 @@ async function opt_memorize(ev) {
 
 async function voice_all(ev) {
   view_options.voice_all = !view_options.voice_all;
-  view_options.voice_tts = view_options.voice_stt = view_options.voice_vad = view_options.voice_auto = view_options.voice_pass_through = view_options.voice_send = view_options.voice_all;
+  view_options.voice_tts = view_options.voice_stt = view_options.voice_vad = view_options.voice_auto = view_options.voice_send = view_options.voice_all;
   view_options_apply();
 }
 
@@ -5742,6 +5759,7 @@ export async function init() {
   $on($id("voice_starred"), "click", voice_starred);
 
   $on($id("opt_context"), "change", opt_context);
+  $on($id("opt_code"), "change", opt_code);
   $on($id("opt_lines"), "change", opt_lines);
   $on($id("opt_images"), "change", opt_images);
   $on($id("opt_temp"), "change", opt_temp);
@@ -5851,6 +5869,11 @@ export async function init() {
   welcome();  // async
 
   setup_combo_boxes();
+
+  if (isMobile) {
+    const tooltips = await $import("tooltips");
+    tooltips.init();
+  }
 
   /* This breaks scrolling in view_edit, etc, and I forget why I added it!
   $on(document, "touchmove", function(e) {
