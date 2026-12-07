@@ -1,0 +1,5 @@
+type: venice
+model: deseex
+config:
+  thinking_level: null
+# high / max

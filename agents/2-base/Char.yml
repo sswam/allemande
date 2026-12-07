@@ -13,6 +13,7 @@ over:
   - Think
 filter_in:
   - clean_up_mentions
-  - remove_code
+# - remove_code
+code_limit: 0
 # - remove_images
 # don't "remove_images", because it kills vision at the moment, and a bit hard to fix!

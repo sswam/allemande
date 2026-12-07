@@ -1,3 +1,6 @@
 type: venice
 model: gemma-4-uncensored-2
 vision_model: venice:gemma-4-uncensored
+
+# type: venice
+# model: gemma-4-uncensored
