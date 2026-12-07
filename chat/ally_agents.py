@@ -330,7 +330,7 @@ class Agent:
         # use description for system_top or system_bottom
         value3 = None
         if key in ["system_top", "system_bottom"] and key not in self.data:
-            description = self.get("description", show=show)
+            description = self.data.get("description")
             if description:
                 description_pos = self.get("description_pos", "top", show=show)
                 if key == "system_" + description_pos:

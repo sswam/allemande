@@ -145,6 +145,35 @@ def filter_in_remove_code(message: str, _place: int) -> str:
         return message
 
 
+# not a filter of the same type, but similar, and uses clean_up_input_message
+def strip_old_code_blocks(history: list[str], keep_recent_code_limit: int) -> list[str]:
+    """
+    Strips all code blocks from history, except for those found in the
+    last 'keep_recent_code_limit' messages that contained code.
+    """
+    history_new = history.copy()
+    messages_with_code_found = 0
+    code_pattern = r'```.*?```'
+    keep_recent_code_limit = keep_recent_code_limit or 1
+
+    # Iterate backwards through the history
+    for i in range(len(history_new) - 1, -1, -1):
+        message = history_new[i]
+
+        if messages_with_code_found >= keep_recent_code_limit:
+            # Beyond limit: strip code blocks
+            stripped = re.sub(code_pattern, '', message, flags=re.DOTALL)
+            # Only update and clean if something was actually removed
+            if len(stripped) != len(message):
+                history_new[i] = clean_up_input_message(stripped)
+        else:
+            # Within limit: just check if it contains code to increment counter
+            if re.search(code_pattern, message, flags=re.DOTALL):
+                messages_with_code_found += 1
+
+    return [x for x in history_new if x]
+
+
 def filter_out_think_brackets(message: str) -> str:
     """Replace [thinking sections] with <think>thinking sections</think>."""
     # match at start and end of lines only, so we don't match images / links

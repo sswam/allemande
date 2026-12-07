@@ -203,7 +203,13 @@ async def apply_and_update_recap(agent, context, c):
 
 
 async def build_recap_file(agent, c, recap_text, start, end):
-    """ Build a recap file """
+    """ Build a recap file
+    There are four types:
+    full - summarize whole chat each time; costly
+    rolling - update summary with new info, loses info at start
+    full_or_rolling - uses full, or rolling if chat too long
+    extend - extend summary with new section, gets long
+    """
 
     recap_type = agent.get("recap_type")
     recap_summary_length_limit = agent.get("recap_summary_length_limit", 500)
@@ -237,12 +243,19 @@ async def build_recap_file(agent, c, recap_text, start, end):
     logger.info("build_recap_file: text:\n[%s]", text)
 
     summary_start = agent.get("summary_start", "")
+    # summary_previous_start = agent.get("summary_previous_start", "")
     summary_lines = agent.get("summary_lines", 3)
     summary_stop_regexs = agent.get("summary_stop_regexs", [])
     recap_min_length = agent.get("recap_min_length", 0)
 
     with tempfile.NamedTemporaryFile(mode='w') as temp:
-        context_text = "\n\n".join([x for x in [summary_start, recap_text, text] if x])
+        if recap_type == "extend":
+            # order = [summary_previous_start, recap_text, summary_start, text]
+            order = [summary_start, text]
+        else:
+            order = [summary_start, recap_text, text]
+
+        context_text = "\n\n".join([x for x in order if x])
         temp.write(context_text)
         temp.flush()
 
@@ -302,6 +315,8 @@ async def build_recap_file(agent, c, recap_text, start, end):
 
         # TODO options to save chat file name and timestamp/s
         with open(recap_file, "w") as f:
+            if recap_type == "extend" and recap_text:
+                f.write(recap_text + "\n\n")
             f.write(content)
 
         return recap_file, content

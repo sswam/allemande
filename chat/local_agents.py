@@ -222,6 +222,7 @@ async def local_agent(c, agent, _query) -> str:
     # Apply filter_in filters
     logger.debug("Applying input filters, query before: %r", context[-1] if context else None)
     context = filters.apply_filters_in(agent, context)
+    context = filters.strip_old_code_blocks(context, agent.get("code_limit"))
     logger.debug("Applying input filters, query after: %r", context[-1] if context else None)
 
     # TODO need to add in the image details before sending to the model now, also for remote agents; optional per agent / options too?

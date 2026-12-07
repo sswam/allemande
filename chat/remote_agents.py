@@ -93,6 +93,7 @@ async def remote_agent(c, agent, _query, visual_templates_local=None) -> str:
     # Apply filter_in filters
     logger.debug("Applying input filters, query before: %r", context[-1] if context else None)
     context = filters.apply_filters_in(agent, context)
+    context = filters.strip_old_code_blocks(context, agent.get("code_limit"))
     logger.debug("Applying input filters, query after: %r", context[-1] if context else None)
 
     if agent.get("memory"):
@@ -317,6 +318,8 @@ async def remote_agent(c, agent, _query, visual_templates_local=None) -> str:
 
     # Then, after the try
     response = output_message.get("content", "") if output_message else ""
+    if c.responsible_human == "sam":
+        logger.info("response raw: %s", response)
     response = response or ""
 
     if response.startswith(agent.name + ": "):
@@ -357,5 +360,8 @@ async def remote_agent(c, agent, _query, visual_templates_local=None) -> str:
     logger.debug("Applying output filters, response before:\n%s", response)
     response = filters.apply_filters_out(agent, response)
     logger.debug("Applying output filters, response after:\n%s", response)
+
+    if c.responsible_human == "sam":
+        logger.info("response final: %s", response)
 
     return response.rstrip()

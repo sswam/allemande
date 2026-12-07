@@ -75,6 +75,7 @@ def initiative(
     prompt: bool = True,
     timestamp: bool = True,
     timezone: str | None = None,
+    keep: bool = False,
 ) -> None:
     """Write a system message to prompt an AI agent to talk with a user."""
     rooms_dir = Path(os.environ["ALLEMANDE_ROOMS"])
@@ -109,7 +110,9 @@ def initiative(
 
     logger.info("Writing initiative message to %s, prompting %s to talk with %s", room_bb, agent, user)
 
-    system_message = f"System:\t{agent}, "
+    mention_prefix = "@" if keep else "+@"
+
+    system_message = f"System:\t{mention_prefix}{agent}, "
     if timestamp:
         system_message += f"it's {now}. "
     if prompt:
@@ -147,6 +150,7 @@ def setup_args(arg):
         action="store_false",
         dest="prompt",
     )
+    arg("-k", "--keep", help="keep the system message so the AIs will see it ongoing (otherwise, use +@ syntax to hide it)")
     arg("room", help="chat room file name")
     arg("agent", help="name of AI agent to prompt")
     arg("user", help="user to talk with")

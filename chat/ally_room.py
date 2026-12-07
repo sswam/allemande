@@ -353,10 +353,11 @@ class Room:
 
         # If create flag is True, return the first non-hidden path even if it doesn't exist
         if create and possible_paths:
-            # Find first non-hidden path (should include extension when creating)
+            # Find first non-hidden path without number (should include extension when creating)
             for path in possible_paths:
-                if not path.name.startswith('.'):
-                    return str(path)
+                if path.name.startswith('.') or re.search(r"-\d+$", path.stem):
+                    continue
+                return str(path)
 
         return None
 
@@ -1050,6 +1051,10 @@ async def upload_file(room_name, user, filename, file=None, alt=None, to_text=""
         raise PermissionError("You are not allowed to upload files to this room.")
 
     name = sanitize_filename(os.path.basename(filename))
+
+    # replace bad characters in name, especially ) which messes with markdown for images
+    name = re.sub(r"[ ()]", "_", name)
+
     stem, ext = os.path.splitext(name)
 
     # support temporary upload for STT without audio pass-through
