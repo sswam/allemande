@@ -122,7 +122,14 @@ async def generate_tts_file_2(path: Path, starred: bool=False):
         return
 
     agents_dict = ally_room.read_agents_dicts(Path(room_file).parent, include_human=True)
-    agent = user and agents_dict.get(user.lower())
+    logger.info("user: %s", user)
+    agent = None
+    # split user on =, and look for right side then left side
+    if user:
+        users = user.split("=", 1)
+        if len(users) == 2:
+            agent = agents_dict.get(users[1].lower())
+        agent = agent or agents_dict.get(users[0].lower())
     if user is None:
         voice = TTS_VOICE_NARRATION
     elif agent is not None and agent.get("type") != "human":
