@@ -360,12 +360,20 @@ def room_presence_file_path(room: str):
 
 def user_presence_save(user):
     user_presence_file = user_presence_file_path(user)
-    user_presence_file.write_text(list_to_lines(user_presence[user]))
+    list_of_rooms = user_presence[user]
+    if list_of_rooms:
+        user_presence_file.write_text(list_to_lines(list_of_rooms))
+    else:
+        user_presence_file.unlink(missing_ok=True)
 
 
 def room_presence_save(room):
     room_presence_file = room_presence_file_path(room)
-    room_presence_file.write_text(list_to_lines(room_presence[room]))
+    list_of_users = room_presence[room]
+    if list_of_users:
+        room_presence_file.write_text(list_to_lines(list_of_users))
+    else:
+        room_presence_file.unlink(missing_ok=True)
 
 
 def presence_add(user, room):
