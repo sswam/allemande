@@ -524,10 +524,9 @@ def estimate_job_weight(job: ImageJob) -> float:
         log("Regional prompter detected, increasing job weight")
         job_weight *= 1.5
 
-    # multiply by 0.5 if it's a fast model
-    # jump the queue if it's a fast model
-    if config.get("preset") == "anima" and steps <= 12 and not config.get("refiner"):
-        job_weight = 0
+    # multiply by 0.25 if it's a fast model
+    if (config.get("preset") == "anima" or "kroma" in config.get("model")) and steps <= 12 and not config.get("refiner"):
+        job_weight *= 0.25
 
     # multiply by 2 if using Krea 2 Edit!
     if "<lora:krea2_identity_edit" in job.prompt or "<lora:krea2_general_edit" in job.prompt:
@@ -668,7 +667,7 @@ async def enqueue_image_jobs(
             priority += (new_job.duration_estimate or TIME_EPSILON) / 2
             new_job.priority = priority
 
-        if priority - current_time > MAX_QUEUE_DELAY or user_job_count > MAX_JOBS_PER_USER:
+        if priority - current_time > MAX_QUEUE_DELAY or (user_job_count > MAX_JOBS_PER_USER and not user in USERS_VIP):
             # Don't add the job if would run too far out in the future, as the client will have timed out, and better to give immediate feedback for too many pokes, and not clutter the queue
             logger.info("skipping new job: priority %.0f > %.0f seconds", priority, MAX_QUEUE_DELAY)
             await complete_batch(new_job)
