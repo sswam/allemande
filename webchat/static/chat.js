@@ -2763,13 +2763,13 @@ async function edit(file) {
   $edit.selectionStart = $edit.selectionEnd = $edit.value.length;
 }
 
-async function edit_save() {
+async function edit_save(mode) {
   if (!editor_file) {
     error("edit_save");
     return false;
   }
 
-  if (edit_agent_mode())
+  if (edit_agent_mode() && mode !== "clear")
     await edit_agent_update_text();
 
   edit_get_text();
@@ -2809,8 +2809,8 @@ async function edit_save() {
   return true;
 }
 
-async function edit_save_and_close() {
-  if (await edit_save())
+async function edit_save_and_close(mode) {
+  if (await edit_save(mode))
     edit_close_back();
 }
 
@@ -2832,7 +2832,7 @@ async function edit_clear() {
     await edit_agent_reset();
     editor_text_orig = editor_text_orig_real;
   }
-  await edit_save_and_close();
+  await edit_save_and_close("clear");
 }
 
 async function edit_close_back(ev) {
