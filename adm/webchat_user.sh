@@ -117,6 +117,7 @@ Pass: $generated_pass
 
 - Try private chat first. Then press ? and read the intro.
 - Say hi in group chat - if other people aren't online, check back later!
+- Please use the @Kroma art model by preference. It's best and has priority.
 - Press \$ to check your usage, press \$ again to close.
 - You can join r/AllyChat, r/AllyChatX (NSFW), https://allemande.ai/s/discord
 

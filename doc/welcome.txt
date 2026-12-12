@@ -2,6 +2,8 @@ Hey! I'm Sam, good to meet you.
 
 I'll set up your Ally Chat login. Please tell me your first name and age... Hint: over 18!
 
+You can use a different name of course.
+
 ----
 
 Thanks, I've added your account, see below.

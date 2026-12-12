@@ -74,13 +74,13 @@ As a free user, you can use up to $3 / month in AI chat, which can be plenty dep
 
 **AI Art**
 
-Most of the AI art models in Ally Chat are uncensored, but all of the following models can also draw good SFW art. Only Krea2 and F2K can draw text well.
+Most of the AI art models in Ally Chat are uncensored, but all of the following models can also draw good SFW art.
 
 - Illu: image prompting
-- Jily, Hily: high quality, realistic images
-- Poni: cartoon / anime images, use "rating safe" in prompt to avoid nudity
+- Kroma: our best and preferred art model. Use "general, sfw" to avoid nudity
+- Krea2: a strong modern SFW art model
+- Jily, Hily: realistic images
 - Coni: semi-realistic images, use "rating safe" in prompt to avoid nudity
-- Krea2: a stronger modern SFW art model
 - F2K: a model that can make edits to images - upload an image then tell @F2K what you want in the same message
 
 - When talking to a tool like an AI art model, start a line with their name, using an @ sign:
@@ -135,13 +135,23 @@ There are many, many more; check the guide, and try the help system!
 You:	@Illu, I'd like to draw a rainbow.
 
 Illu:	<think>
-	*this is where Illu plans the image prompt*
+	- Subject: A rainbow.
+	- Concept: A breathtaking, vivid rainbow stretching across a scenic landscape after a rainstorm.
+	- Shape: Wide landscape (W) for a cinematic feel.
+	- Art style: Hyper-realistic, vibrant, using Kroma for a blend of realism and artistic saturation.
+	- Details: Lush green valley, a small sparkling stream, retreating storm clouds with sunlight breaking through (god-rays), dew drops on grass, a colorful, translucent double rainbow.
+	- People: None (solo landscape).
 	</think>
+	
+	Hello Sam! I'd love to help you with that. A rainbow is a wonderful idea—let's make it look absolutely magical and vibrant!
+	
 	```
-	@Jily, landscape, rainbow, vibrant, colorful, scenic, daylight, sunny, clear sky, rolling hills, lush green fields, scattered trees, sunlight breaking through, spring, mid-day, sunny after rain, green grass, wildflowers, lens flare, soft focus, photorealistic, bright, cheerful, serene <lora:add-detail-xl:1> [sets width=1024 height=768 steps=30 hq=1.5]
+	@Kroma, general, sfw, [use photo], a breathtaking wide-angle landscape of a lush, emerald-green valley immediately following a summer rainstorm. A vivid, translucent double rainbow arches majestically across the entire sky, its colors shimmering and saturated. The sky is a dramatic mix of receding charcoal-grey storm clouds and brilliant, clear cerulean blue, with powerful, volumetric god-rays of golden sunlight piercing through the gaps to illuminate the valley below.
+	
+	In the foreground, a crystal-clear winding stream reflects the colors of the rainbow and the bright blue sky, with small pebbles visible beneath the water's surface. The grass is a deep, vibrant green, dotted with tiny, glistening dew drops and a scattering of wild white and yellow daisies. In the distance, rolling hills and distant blue mountains are partially veiled by a soft, ethereal silver mist. The entire scene is captured with extreme detail, high dynamic range, and cinematic lighting to create a feeling of hope and serenity [W2]
 	```
 
-Jily:	![#3972177466 landscape, rainbow, vibrant, colorful, scenic, daylight, sunny, clear sky, rolling hills, lush green fields, scattered trees, sunlight breaking through, spring, mid-day, sunny after rain, green grass, wildflowers, lens flare, soft focus, photorealistic, bright, cheerful, serene <lora:add-detail-xl:1>](landscape-rainbow-vibrant-colorful-scenic-daylight-sunny-clear-sky-rol.jpg)
+Kroma:	![#117043834 Kroma, general, sfw, raw, realistic, photo \(medium\), real life, a breathtaking wide-angle landscape of a lush, emerald-green valley immediately following a summer rainstorm. A vivid, translucent double rainbow arches majestically across the entire sky, its colors shimmering and saturated. The sky is a dramatic mix of receding charcoal-grey storm clouds and brilliant, clear cerulean blue, with powerful, volumetric god-rays of golden sunlight piercing through the gaps to illuminate the valley below. In the foreground, a crystal-clear winding stream reflects the colors of the rainbow and the bright blue sky, with small pebbles visible beneath the water's surface. The grass is a deep, vibrant green, dotted with tiny, glistening dew drops and a scattering of wild white and yellow daisies. In the distance, rolling hills and distant blue mountains are partially veiled by a soft, ethereal silver mist. The entire scene is captured with extreme detail, high dynamic range, and cinematic lighting to create a feeling of hope and serenity [W2] NEGATIVE anime, cartoon, 3d,](general-sfw-raw-realistic-photo-medium-real-life-a-breathtaking-wide-a_117043834.jpg)
 
 Remember: AIs aren't perfect - feel free to remove the message and poke to retry, if a response seems unusual!
 
@@ -149,7 +159,6 @@ Remember: AIs aren't perfect - feel free to remove the message and poke to retry
 
 - It's difficult for new users (WIP)
 - no documents / RAG (WIP)
-- no notifications (WIP)
 - no direct messaging
 - no video generation
 

@@ -1,5 +1,5 @@
-IMAGE_SFW=landscape-rainbow-vibrant-colorful-scenic-daylight-sunny-clear-sky-rol.jpg
-IMAGE_NSFW=solo-person-Cleo-black-lace-lingerie-seductive-lingerie-details-1-2-se.jpg
+IMAGE_SFW=general-sfw-raw-realistic-photo-medium-real-life-a-breathtaking-wide-a_117043834.jpg
+IMAGE_NSFW=a-breathtakingly-detailed-full-body-portrait-of-Cleo-1girl-blue-eyes-s_2048992390.jpg
 
 AGENTS_PATHS_SFW := $(shell find ../agents/ -mindepth 1 -maxdepth 1 -type d \! -name 'nsfw')
 AGENTS_PATHS_NSFW := $(shell find ../agents/ -mindepth 1 -maxdepth 1 -type d \! -name 'toon')

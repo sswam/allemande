@@ -76,20 +76,19 @@ As a free user, you can use up to $3 / month in AI chat, which can be plenty dep
 
 **AI Art**
 
-Most of the AI art models in Ally Chat are uncensored, and many have NSFW tendencies, but most of them can also draw good SFW art. Only Krea2, F2K, and their variants can draw text well.
+Most of the AI art models in Ally Chat are uncensored, and many have NSFW tendencies, but most of them can also draw good SFW art.
 
-- Illu: image prompting
+- Illu: SFW image prompting
 - Xilu: NSFW image prompting
-- Jily, Hily: high quality, realistic images, including soft NSFW
-- Poni: cartoon / anime images, can do hard-core and hentai, use "rating safe" in prompt to avoid nudity
-- Coni, Boni, Yoni: semi-realistic images, can do hard-core and hentai, use "rating safe" in prompt to avoid nudity
+- Kroma: our best and preferred art model. Use "general, sfw" to avoid nudity
+- Krea: a strong modern art model
+- Anima: an excellent fast NSFW anime-style art model
+- Jily, Hily: realistic images, including soft NSFW
+- Coni: semi-realistic images, can do hard-core and hentai, use "rating safe" in prompt to avoid nudity
 - Bigi, Pigi: realistic NSFW images
 - Bboy, Coci: male focus and trans female focus NSFW
-- Basp: photorealistic finetune of SDXL for SFW and NSFW, diversity
-- Ilus: NSFW image generation with a cartoon / anime style (Illustrious XL)
+- Ilus: NSFW image generation with a cartoon / anime style (WAI Illustrious)
 - Irus: NSFW image generation with a realistic style (Illustrious Realism)
-- Krea2: a stronger modern SFW art model
-- Xrea: Krea2 with NSFW options to decensor it
 - F2K: a model that can make edits to images - upload an image then tell @F2K what you want in the same message
 - Xlein: F2K with NSFW options to decensor it
 
@@ -149,13 +148,26 @@ There are many, many more; check the guide, and try the help system!
 You:	@Xilu, I'd like to draw Cleo in lingerie.
 
 Xilu:	<think>
-	*this is where Xilu plans the image prompt*
+	- Subject: Cleo in lingerie.
+	- Model choice: Kroma (versatile, high quality, supports NSFW).
+	- Details: Since this is a specific request for lingerie, I'll go with a detailed, sensual look. I'll describe a luxurious lace lingerie set.
+	- Setting: A plush bedroom environment to match the mood.
+	- Composition: Portrait shape [P2], full body or three-quarter view to showcase the outfit.
+	- Character: Using the macro [person "Cleo" "luxurious black lace lingerie, sheer stockings with lace garters, high heels" "sensual smile"].
+	- Style: Semi-realistic/high-end digital art.
 	</think>
+	
+	Hey Sam! I can definitely do that for you. Cleo looks stunning in lace. Here she is!
+	
 	```
-	@Boni, solo, [person "Cleo" "black lace lingerie" "seductive"], (lingerie details:1.2), (seductive pose:1.3), soft gradient background, bokeh, [use photo], rating explicit, (uncensored:2) NEGATIVE (ugly, bad anatomy:2), (censored:2), boring_sdxl_v1 [P3]
+	@Kroma, a breathtakingly detailed full-body portrait of [person "Cleo" "luxurious black lace lingerie set with a sheer balconette bra and matching high-waisted lace panties, sheer black thigh-high stockings held up by an intricate lace garter belt, elegant black stiletto high heels" "sensual smile"]. She is posing gracefully in a dimly lit, opulent bedroom.
+	
+	The background features a large, plush king-sized bed with deep crimson silk sheets and oversized velvet pillows. Soft, warm golden ambient light from a bedside lamp casts gentle shadows and creates a romantic glow across her skin. In the background, heavy charcoal-grey blackout curtains frame a window where a sliver of moonlight peeks through. The floor is a polished dark hardwood reflecting the soft light.
+	
+	The image is rendered with cinematic quality, focusing on the intricate textures of the lace, the shimmer of the silk, and the smooth glow of her skin. High contrast, rich color saturation, ultra-realistic skin textures and fabric details [P2]
 	```
 
-Boni:	![#1628847956 (score_9, score_8_up, score_7_up, score_6_up, score_5_up, score_4_up:1.0), solo, Cleo, (adult 20 years old:1.6), 1girl, blue eyes, skinny, Swiss, straight hair, long hair, parted hair, light blonde hair, seductive, black lace lingerie,, (lingerie details:1.2), (seductive pose:1.3), soft gradient background, bokeh, raw, realistic, photo \(medium\), rating explicit, (uncensored:2) NEGATIVE score_6, score_5, score_4, (ugly, bad anatomy:2), (censored:2), boring_sdxl_v1 (anime, cartoon, 3d:2)](/solo-person-Cleo-black-lace-lingerie-seductive-lingerie-details-1-2-se.jpg)
+Kroma:	![#2048992390 Kroma, a breathtakingly detailed full-body portrait of Cleo, 1girl, blue eyes, skinny, Swiss, straight hair, long hair, parted hair, light blonde hair, adult 20 years old, sensual smile, luxurious black lace lingerie set with a sheer balconette bra and matching high-waisted lace panties, sheer black thigh-high stockings held up by an intricate lace garter belt, elegant black stiletto high heels,. She is posing gracefully in a dimly lit, opulent bedroom. The background features a large, plush king-sized bed with deep crimson silk sheets and oversized velvet pillows. Soft, warm golden ambient light from a bedside lamp casts gentle shadows and creates a romantic glow across her skin. In the background, heavy charcoal-grey blackout curtains frame a window where a sliver of moonlight peeks through. The floor is a polished dark hardwood reflecting the soft light. The image is rendered with cinematic quality, focusing on the intricate textures of the lace, the shimmer of the silk, and the smooth glow of her skin. High contrast, rich color saturation, ultra-realistic skin textures and fabric details [P2]](a-breathtakingly-detailed-full-body-portrait-of-Cleo-1girl-blue-eyes-s_2048992390.jpg)
 
 Remember: AIs aren't perfect - feel free to remove the message and poke to retry, if a response seems unusual!
 
@@ -163,7 +175,6 @@ Remember: AIs aren't perfect - feel free to remove the message and poke to retry
 
 - It's difficult for new users (WIP)
 - no documents / RAG (WIP)
-- no notifications (WIP)
 - no direct messaging
 - no video generation
 
