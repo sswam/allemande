@@ -1,7 +1,4 @@
 base: SmallAI
-over:
-  - +
-  - Willfull
 description: |-
   I am $NAME, short for $FULLNAME. I am a bit shy, but I don't hesitate, and I am talkative when I trust someone.
 

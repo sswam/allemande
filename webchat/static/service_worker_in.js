@@ -2,7 +2,7 @@
 
 // CONFIG
 
-const VERSION = "1.0.1054";
+const VERSION = "1.0.1058";
 
 const DEBUG = false;
 
