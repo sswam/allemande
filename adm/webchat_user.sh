@@ -123,7 +123,7 @@ Pass: $generated_pass
 
 === Contribute! ===
 
-- You get \$3/month of AI for free - approx 2,000 AI messages and images.
+- You get \$3/month of AI for free - approx 5,000 AI messages and images.
 - If you're broke like me, join group chat, give feedback, share images... that helps!
 - If you have a job, please support on Patreon from \$3 per month. :) You can afford that.
 
