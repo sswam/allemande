@@ -313,9 +313,9 @@ p:has(> div:is(.image, embed) + div:is(.image, .embed)) {
 div.image > img,
 div.embed > img {
 	display: inline-block;
-	width: fit-content;
-	height: fit-content;
-	object-fit: contain;  /* or contain */
+	width: auto;
+	height: auto;
+	object-fit: contain;
 	object-position: center;
 	position: relative;
 	overflow: hidden;
@@ -1783,6 +1783,7 @@ body.gallery .message {
 	clear: none !important;
 	margin: calc(var(--pad)/2) !important;
 	padding: 0px !important;
+	background: none !important;
 }
 body.gallery .content > :not(p) {
 	display: none !important;
@@ -1798,4 +1799,5 @@ body.gallery .message_reacts {
 }
 body.gallery .content {
 	margin: 0px !important;
+	background: none !important;
 }
