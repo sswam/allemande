@@ -3696,7 +3696,7 @@ function view_ids(ev) {
 
 function view_images(ev) {
   const delta = ev.shiftKey || ev.ctrlKey ? -1 : 1;
-  view_options.images = (view_options.images + delta + 3) % 3;
+  view_options.images = (view_options.images + delta + 4) % 4;
   view_options_apply();
 }
 

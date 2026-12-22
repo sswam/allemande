@@ -1213,7 +1213,7 @@ This is a large screen which takes up the bottom half of the display, and includ
 |---|---|---|---|
 | <i class="bi-fonts"></i> |  | Font Size | Change font size |
 | <i class="bi-palette"></i> |  | Theme | Change UI theme (many themes) |
-| <i class="bi-images"></i> | `Alt+I` | Images | Cycle images display: normal, blur, hidden |
+| <i class="bi-images"></i> | `Alt+I` | Images | Cycle images display: normal, gallery, blur, hidden |
 | <i class="bi-alphabet"></i> | `Alt+A` | Alt | Toggle showing alt captions |
 | <i class="bi-arrows-angle-expand"></i> <i class="bi-arrows-angle-contract"></i> |  | Image Size | Change image size |
 | <i class="bi-braces"></i> |  | Code | Cycle code display: clean, basics, javascript/math/diagram source and system files |

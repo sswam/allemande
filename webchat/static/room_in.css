@@ -162,7 +162,7 @@ body.simple .message {
 	margin-bottom: -1.5rem;
 }
 
-.message:has(div.image):not(.message.narrative.turn)
+body:not(.gallery) .message:has(div.image):not(.message.narrative.turn)
 + .message.turn:not(.me)::before {
 	float: none;
 	content: " ";
@@ -172,7 +172,7 @@ body.simple .message {
 	padding-top: 3rem;
 }
 
-.message:has(div.image):not(.message.narrative.turn):has(+ .message.turn.me)::after {
+body:not(.gallery) .message:has(div.image):not(.message.narrative.turn):has(+ .message.turn.me)::after {
 	float: none;
 	content: " ";
 	clear: both;
@@ -188,16 +188,19 @@ body.simple .message {
 }
 */
 
-.message.turn::before {
+body:not(.gallery) .message.turn::before {
 	content: " ";
 	clear: both;
 	display: block;
 }
-.message:not(:has(p > *)), .message:has(pre, blockquote, table), .message:has(.content > :is(span, em, strong)), .message:has(.content > p > :is(span, em, strong)) {
+body:not(.gallery) .message:not(:has(p > *)),
+body:not(.gallery) .message:has(pre, blockquote, table),
+body:not(.gallery) .message:has(.content > :is(span, em, strong)),
+body:not(.gallery) .message:has(.content > p > :is(span, em, strong)) {
 	float: none !important;
 	clear: both;
 }
-.message.narrative.turn:not(:has(+ .message.narrative:not(.turn))) {
+body:not(.gallery) .message.narrative.turn:not(:has(+ .message.narrative:not(.turn))) {
 	float: none !important;
 	clear: both;
 	margin: auto;
@@ -321,7 +324,7 @@ div.embed > img {
 }
 
 img {
-	user-drag: element;
+	-webkit-user-drag: element;
 }
 
 /*
@@ -566,7 +569,7 @@ body.script_source .content :is(script, style):not(.hide, [src]) {
 	/* hackery to prevent blurry bitmap fonts when positioned off-grid */
 	font-smooth: never;
 	-webkit-font-smoothing: none;
-	-moz-osx-font-smoothing: none;
+	/* -moz-osx-font-smoothing: none; */
 	text-rendering: optimizeSpeed;
 	transform: translateZ(0);
 	will-change: transform;
@@ -654,12 +657,14 @@ body.overlay > div.overlay.maxpect > img {
 	object-fit: contain;
 }
 
+/*
 body.overlay > div.overlay.bad_cover > img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	margin: default;
+	margin: 0;
 }
+*/
 
 body.overlay > div.overlay.fit_width > img {
 	width: 100%;
@@ -976,8 +981,8 @@ p:has(> img) {
 }
 */
 
-.message > .content > .label:first-child:has(+ img, + video, + audio, + iframe, + pre, + div.image, + div > div.image, + div > div.embed),
-.message > .content > p:first-of-type > .label:first-child:has(+ img, + video, + audio, + iframe, + pre, + div.image, + div > div.image, +div > div.embed) {
+body:not(.gallery) .message > .content > .label:first-child:has(+ img, + video, + audio, + iframe, + pre, + div.image, + div > div.image, + div > div.embed),
+body:not(.gallery) .message > .content > p:first-of-type > .label:first-child:has(+ img, + video, + audio, + iframe, + pre, + div.image, + div > div.image, +div > div.embed) {
 	display: block;
 	clear: both;
 	float: none !important;
@@ -1099,7 +1104,7 @@ body.columns .message * {
 }
 
 body.columns .message :is(.graphviz, .mermaid) {
-	max-width: auto;
+	max-width: none;
 }
 
 body.compact2 div.messages {
@@ -1570,7 +1575,7 @@ spoiler:hover, .spoiler:hover {
 
 /* scroll position indicator ---------------------------------------------- */
 
-body:not(.simple) .message.last {
+body:not(.simple, .gallery) .message.last {
 	box-shadow: 0 -0.125rem 0 0 var(--primary);
 	width: 100%;
 }
@@ -1761,4 +1766,36 @@ ref > div.image, ref img {
 ref > div.image, ref img {
 	max-height: 4rem !important;
 	max-width: 4rem !important;
+}
+
+/* gallery view */
+
+body.gallery .message:not(:has(p > .image)) {
+	display: none;
+}
+
+body.gallery .message .label {
+	display: none !important;
+}
+
+body.gallery .message {
+	float: left !important;
+	clear: none !important;
+	margin: calc(var(--pad)/2) !important;
+	padding: 0px !important;
+}
+body.gallery .content > :not(p) {
+	display: none !important;
+}
+body.gallery .message p:not(:has(> .image)) {
+	display: none !important;
+}
+body.gallery .message p > :not(.image) {
+	display: none !important;
+}
+body.gallery .message_reacts {
+	display: none !important;
+}
+body.gallery .content {
+	margin: 0px !important;
 }

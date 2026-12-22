@@ -1157,7 +1157,8 @@ async function set_view_options(new_view_options) {
   const cl = document.body.classList;
   if (file_type === "room") {
     cl.toggle("images", view_options.images > 0);
-    cl.toggle("blur", view_options.images == 2);
+    cl.toggle("gallery", view_options.images == 2);
+    cl.toggle("blur", view_options.images == 3);
     cl.toggle("reacts", view_options.reacts == 1);
     cl.toggle("alt", view_options.alt == 1);
     cl.toggle("code_source", view_options.source >= 1);
