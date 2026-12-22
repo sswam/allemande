@@ -247,6 +247,18 @@ MODELS = {
         "thinking_levels": ["low", "high"],
         "thinking_budget_range": [-1, -1],
     },
+    "gemini-helium": {
+        "aliases": ["helium"],
+        "vendor": "google",
+        "vision": True,
+        "api_key": "GOOGLE_API_KEY",
+        "id": "gemini-helium",
+        "description": "Google's best-in-class intelligence with speed and efficiency",
+        "cost_in": 1.50,
+        "cost_out": 7.50,
+        "thinking_levels": ["low", "high"],
+        "thinking_budget_range": [-1, -1],
+    },
     "gemini-4-hydrogen": {
         "aliases": ["hydrogen"],
         "vendor": "google",
