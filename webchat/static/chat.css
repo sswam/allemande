@@ -143,22 +143,6 @@ body.simple #resizer {
 	height: 0 !important;
 }
 
-.col_wrap_ff {
-	/* hack for Firefox broken flex layout */
-
-	display: flex;
-	writing-mode: vertical-lr;
-	flex-wrap: wrap;
-	justify-content: fill;
-	align-items: stretch;
-/*	align-content: flex-start;*/
-	height: 100%;
-	min-width: 0;
-	min-height: 0;
-/*	height: 21.875rem; */
-	gap: var(--pad);
-}
-
 .col_wrap > * {
 	writing-mode: horizontal-tb;
 }
